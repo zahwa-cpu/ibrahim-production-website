@@ -1,0 +1,403 @@
+/* Reset default */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+}
+.oxygen-light {
+  font-family: "Oxygen", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.oxygen-regular {
+  font-family: "Oxygen", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.oxygen-bold {
+  font-family: "Oxygen", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10%;
+  background: transparent;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: rgb(64, 55, 48);
+  
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+  font-weight: 400;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: black;
+}
+
+#navbar.scrolled {
+  background: white;   /* kasih background pas scroll */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  transition: color 0.3s ease;
+}
+
+body:has(.content:in-view) .nav {
+  background: white;
+}
+
+body:has(.content:in-view) .nav a {
+  color: black;
+}
+.about-nav {
+  background: url("banne\ about.jpg") center/cover no-repeat;
+}
+.contact-nav {
+  background: url("banne\ about.jpg") center/cover no-repeat;
+}
+.product-nav {
+  background: url("banne\ about.jpg") center/cover no-repeat;
+}
+
+
+
+/* Hero Section */
+.hero {
+  background: url(banner\ utama.jpg) no-repeat center center/cover;
+  height: 150vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgb(255, 255, 255);
+  padding: 0 20px;
+  position: relative;
+  object-fit: contain;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(90, 161, 255, 0.153);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+.contact-hero {
+  background: url("gradasii\ bg.jpg") center/cover no-repeat;
+}
+
+.about-hero {
+  background: url("gradasii\ bg.jpg") center/cover no-repeat;
+}
+
+/* slidee */
+.slideshow {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 50px auto;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.slideshow img {
+  width: 100%;
+  display: block;
+}
+/* slide produk */
+.product-slider {
+  margin: 50px auto;
+  padding: 20px;
+  max-width: 1000px;
+  overflow: hidden;
+}
+
+.product-slider h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.product-track {
+  display: flex;
+  gap: 15px;
+  animation: scrollProducts 25s linear infinite;
+}
+
+.product-track:hover {
+  animation-play-state: paused;
+}
+
+
+.product-slide {
+  min-width: 180px;
+  max-width: 180px;
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.product-slide img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.product-slide img:hover {
+  transform: scale(1.05);
+}
+
+@keyframes scrollProducts {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
+/* burger */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;   /* menu ke bawah */
+    gap: 10px;
+  }
+
+  .hero {
+    height: auto;             /* biar nggak terlalu tinggi di HP */
+    padding: 40px 20px;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .product-card img {
+    height: 150px;            /* gambar lebih kecil di HP */
+  }
+}
+@media (max-width: 480px) {
+  nav {
+    font-size: 14px;
+  }
+
+  .product-card h3 {
+    font-size: 16px;
+  }
+
+  footer {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+/* Tombol burger */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  height: 3px;
+  width: 25px;
+  background: white;
+  margin: 4px 0;
+  border-radius: 3px;
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: #444;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+}
+.display-section {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 1rem;
+  width: 220px;
+  text-decoration: none;
+  color: black;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 15px;
+  background: #a0c5f8;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+}
+.btn:hover {
+  background: #a0c1f4;
+}
+/* Halaman Produk */
+.product-hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  background-image: url("banner\ utama.jpg");
+  background-size: cover;      
+  background-position: center; /* fokus di tengah */
+  color: white;
+  position: relative;
+}
+
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 2rem;
+}
+
+.product-card {
+  background-image: url("gradasii\ bg.jpg");
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+/*wa*/
+.wa-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 20px;   /* jarak dari bawah */
+  right: 20px;    /* jarak dari kanan */
+  background: #43df87;
+  color: white;
+  border-radius: 50%;
+  display: flex;              /* tambahin flexbox */
+  justify-content: center;    /* horizontal center */
+  align-items: center;        /* vertical center */
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+.wa-float img:hover {
+  transform: scale(1.1);
+}
+.whatsapp-float:hover {
+  transform: scale(5);
+  box-shadow: 0 0 20px #d0eada, 0 0 40px #224b31;
+}
+
+/*about*/
+
+.about-us {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.reveal-image {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+
+.reveal-image.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
