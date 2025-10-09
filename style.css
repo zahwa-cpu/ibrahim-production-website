@@ -33,7 +33,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 20px 10%;
-  background: transparent;
+  background: white;
   position: fixed;
   width: 100%;
   top: 0;
@@ -398,6 +398,7 @@ body:has(.content:in-view) .nav a {
   opacity: 1;
   transform: translateY(0);
 }
+
 
 
 
