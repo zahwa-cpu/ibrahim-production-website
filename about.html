@@ -45,24 +45,8 @@
   <img src="One Way Ibrahim pro_page-0001.jpg"  class="reveal-image">
 </section>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const images = document.querySelectorAll(".reveal-image");
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("show");
-        observer.unobserve(entry.target); // supaya gak bolak balik animasi
-      }
-    });
-  }, { threshold: 0.2 });
-
-  images.forEach(img => {
-    observer.observe(img);
-  });
-});
 </script>
 
 </body>
+
 </html>
