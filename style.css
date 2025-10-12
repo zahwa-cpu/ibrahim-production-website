@@ -55,7 +55,7 @@ body {
 
 .nav-links a {
   text-decoration: none;
-  color: rgb(255, 255, 255);
+  color: rgb(127, 179, 253);
   font-weight: 400;
   transition: 0.3s;
 }
@@ -65,7 +65,7 @@ body {
 }
 
 .nav a {
-  color: rgb(255, 255, 255);
+  color: rgb(127, 179, 253);
   text-decoration: none;
   margin-left: 20px;
   transition: color 0.3s ease;
@@ -393,6 +393,7 @@ body:has(.content:in-view) .nav a {
   opacity: 1;
   transform: translateY(0);
 }
+
 
 
 
